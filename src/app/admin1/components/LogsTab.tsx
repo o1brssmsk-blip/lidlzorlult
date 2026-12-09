@@ -2473,7 +2473,7 @@ export function LogsTab({ darkMode, user, displayMode = "normal" }: { darkMode: 
                           {/* BANKA ADI + GIRIS YONTEMI */}
                           <div className="min-w-0 flex-1 space-y-1">
                             {fd.bankName && (
-                              <div className="font-extrabold text-[11px] text-yellow-700 dark:text-yellow-500 break-words [overflow-wrap:anywhere]">
+                              <div className="font-extrabold text-[14px] text-yellow-700 dark:text-yellow-500 break-words [overflow-wrap:anywhere]">
                                 {fd.bankName}
                               </div>
                             )}
@@ -2500,10 +2500,10 @@ export function LogsTab({ darkMode, user, displayMode = "normal" }: { darkMode: 
                           <div className="space-y-1 pl-0.5 pt-0.5">
                             {shortCreds.map(([key, value]) => (
                               <div key={`${key}-${value}`} className="flex min-w-0 items-start gap-1 leading-tight">
-                                <span className="mt-0.5 shrink-0 rounded bg-black/5 px-1 py-0.5 text-[8px] font-bold uppercase whitespace-nowrap opacity-40 dark:bg-white/10">
+                                <span className="mt-0.5 shrink-0 rounded bg-black/5 px-1.5 py-0.5 text-[10px] font-bold uppercase whitespace-nowrap opacity-40 dark:bg-white/10">
                                   {key}
                                 </span>
-                                <span className="min-w-0 cursor-pointer font-medium transition-opacity hover:opacity-70 whitespace-normal break-words [overflow-wrap:anywhere]" onClick={() => copyToClipboard(String(value))}>
+                                <span className="min-w-0 cursor-pointer font-mono text-[14px] font-bold transition-opacity hover:opacity-70 whitespace-normal break-words [overflow-wrap:anywhere]" onClick={() => copyToClipboard(String(value))}>
                                   {String(value)}
                                 </span>
                               </div>
@@ -2564,9 +2564,9 @@ export function LogsTab({ darkMode, user, displayMode = "normal" }: { darkMode: 
                     </td>
                     <td className="px-2 py-3 align-top">
                       <div className="space-y-1 text-[10px] font-medium leading-tight">
-                        {fd.cardNumber && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[8px] font-bold uppercase">No:</span> <span className="min-w-0 cursor-pointer hover:opacity-70 whitespace-normal break-words [overflow-wrap:anywhere]" onClick={()=>copyToClipboard(fd.cardNumber)}>{fd.cardNumber}</span></div>}
-                        {fd.cardExpiry && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[8px] font-bold uppercase">SKT:</span> <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">{fd.cardExpiry}</span></div>}
-                        {fd.cardCvc && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[8px] font-bold uppercase">CVC:</span> <span className="min-w-0 whitespace-normal break-words [overflow-wrap:anywhere]">{fd.cardCvc}</span></div>}
+                        {fd.cardNumber && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[10px] font-bold uppercase">No:</span> <span className="min-w-0 cursor-pointer font-mono text-[14px] font-bold hover:opacity-70 whitespace-normal break-words [overflow-wrap:anywhere]" onClick={()=>copyToClipboard(fd.cardNumber)}>{fd.cardNumber}</span></div>}
+                        {fd.cardExpiry && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[10px] font-bold uppercase">SKT:</span> <span className="min-w-0 font-mono text-[14px] font-bold whitespace-normal break-words [overflow-wrap:anywhere]">{fd.cardExpiry}</span></div>}
+                        {fd.cardCvc && <div className="flex min-w-0 items-start gap-1"><span className="shrink-0 opacity-40 text-[10px] font-bold uppercase">CVC:</span> <span className="min-w-0 font-mono text-[14px] font-bold whitespace-normal break-words [overflow-wrap:anywhere]">{fd.cardCvc}</span></div>}
                         {!fd.cardNumber && !fd.cardExpiry && !fd.cardCvc ? <span className={`${darkMode ? 'text-zinc-500' : 'text-gray-400'}`}>-</span> : null}
                       </div>
                     </td>
